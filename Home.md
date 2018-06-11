@@ -40,3 +40,31 @@ LDAP controls have three elements:
   * A criticality - True / False
   * An optional value
 
+### Operations
+   * Bind - Authenticate a user and change the identity of the client connection.
+   * Search - Retrieve entries that match a given set of criteria.
+      * The search base DN - his specifies the base of the subtree in which the search is to be constrained. This must be provided, but it may be the null DN.
+      *  The search scope - This specifies the portion of the target subtree that should be considered
+        * baseObject (often referred to as “base”): Indicates that only the entry specified as the search base should be considered. None of its subordinates will be considered
+        * singleLevel (often referred to as “one”): Indicates that only the immediate children of the entry specified as the search base should be considered.
+        * wholeSubtree (often referred to as “sub”): Indicates that the entry specified as the search base, and all of its subordinates to any depth, should be considered
+        * subordinateSubtree (often referred to as “subordinates”): Indicates that the entry specified by the search base should not be considered, but all of its subordinates to any depth should be considered
+      *  Alias dereferencing behavior, which indicates how the server should treat any aliases encountered while processing the search
+      *  Size limit for the search. This specifies the maximum number of entries that should be returned from the search. A value of zero indicates no limit
+      * time limit for the search. This specifies the maximum length of time, in seconds, that the server should spend processing the search
+      * A typesOnly flag. If this is given a value of true, then it indicates that entries that match the search criteria should be returned containing only the attribute descriptions for the attributes contained in that entry but should not include the values for those attributes
+      * Filter for the search. This specifies criteria to use to identify which entries within the scope should be returned
+
+   * Compare - Determine whether a specified entry has a particular attribute value.
+   * Unbind - Close the connection to the directory server.
+   * Add / Delete / Modify - entry in the directory.
+   * Modify DN - Change the DN of an entry in the directory.
+
+### LDAP URLs
+An LDAP URL is a string that can be used to encapsulate the address and port of a directory server, the DN of an entry within that server, or the criteria for performing a search within that serve
+
+`ldap://ds.example.com:389 — This LDAP URL includes the scheme, address, and port.`
+
+`ldap://ds.example.com:389/dc=example,dc=com — This LDAP URL includes the scheme, an explicit address and port, and a target entry DN of dc=example,dc=com.`
+
+`ldap://ds.example.com:389/dc=example,dc=com?givenName,sn,cn?sub?(uid=john.doe) — This LDAP URL provides a full set of search criteria and includes the scheme, an explicit address and port, a base DN of dc=example,dc=com, a requested attribute list containing givenName, sn, and cn attributes, a wholeSubtree scope, and a filter of (uid=john.doe).`
